@@ -20,20 +20,18 @@ Usage:
     python models/fraud_detector.py --score --txn-parquet data/transactions.parquet
 """
 
+from __future__ import annotations
+
 import argparse
 import os
 import time
 from pathlib import Path
 
-import mlflow
-import mlflow.xgboost
 import numpy as np
-import optuna
 import pandas as pd
 import shap
 import structlog
 import xgboost as xgb
-from mlflow.tracking import MlflowClient
 from sklearn.isotonic import IsotonicRegression
 from sklearn.metrics import (
     average_precision_score,
@@ -50,7 +48,8 @@ logger = structlog.get_logger(__name__)
 MLFLOW_URI = os.environ.get("MLFLOW_TRACKING_URI", "http://localhost:5001")
 EXPERIMENT_NAME = "fraud_detection"
 MODEL_NAME = "fraud_detector"
-MODEL_DIR = Path("models/artifacts")
+# Overridable so the slim demo image can ship its own copy of the artifacts.
+MODEL_DIR = Path(os.environ.get("CREDITPULSE_MODEL_DIR", "models/artifacts"))
 
 FEATURE_COLS = [
     "amount",
@@ -309,6 +308,11 @@ def train(
         ieee_cis: If True, train on real IEEE-CIS data from PostgreSQL.
                   Saves to fraud_detector_ieee.pkl (separate from synthetic model).
     """
+    # Training-only dependencies, imported here so scoring works without them.
+    import mlflow
+    import mlflow.xgboost
+    import optuna
+
     mlflow.set_tracking_uri(MLFLOW_URI)
     mlflow.set_experiment(EXPERIMENT_NAME)
 

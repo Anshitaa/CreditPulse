@@ -1,0 +1,15 @@
+{
+  "feature_cols": [
+    "amount",
+    "hour_of_day",
+    "day_of_week",
+    "txn_velocity_1h",
+    "amount_vs_avg_ratio",
+    "is_foreign_merchant",
+    "merchant_category_encoded"
+  ],
+  "data_source": "synthetic",
+  "auc_roc": 0.6806037987592118,
+  "review_threshold": 0.20597584545612335,
+  "fraud_threshold": 0.3333333432674408
+}

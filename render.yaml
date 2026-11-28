@@ -1,0 +1,15 @@
+# Render blueprint for the public CreditPulse live demo (scoring service only).
+# The full stack (Kafka, Spark, PostgreSQL, MLflow) runs with infra/docker/docker-compose.yml.
+services:
+  - type: web
+    name: creditpulse-demo
+    runtime: docker
+    dockerfilePath: ./demo/Dockerfile
+    dockerContext: .
+    plan: free
+    region: ohio
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: DEMO_ALLOWED_ORIGINS
+        value: https://anshitabhardwaj.vercel.app,http://localhost:3000
