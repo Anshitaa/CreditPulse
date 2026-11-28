@@ -2,6 +2,15 @@
 
 Real-time fraud detection and credit risk scoring platform with SHAP explainability, counterfactual generation, LLM-powered analyst agent, and full model governance — built to the standards of AmEx, PayPal, and Amazon-scale financial ML systems.
 
+
+![CreditPulse architecture: stream, score, govern, serve](docs/images/architecture.png)
+
+| Risk overview | Model governance |
+|---|---|
+| ![Risk overview dashboard](docs/images/dashboard.png) | ![Governance page](docs/images/governance.png) |
+
+Interactive walkthrough of every stage: [anshitabhardwaj.vercel.app/systems](https://anshitabhardwaj.vercel.app/systems#creditpulse) · Slim live scoring service: [`demo/`](demo/README.md)
+
 ---
 
 ## Architecture
